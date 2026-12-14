@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Bolt's Google Maps Scraper \u2014 Agency",
+  "version": "2.4.2.1",
+  "description": "Scrapes business listings from Google Maps search results.",
+  "icons": {
+    "16": "assets/logo.png",
+    "48": "assets/logo.png",
+    "128": "assets/logo.png"
+  },
+  "action": {
+    "default_title": "Open Google Maps Scraper"
+  },
+  "permissions": [
+    "storage",
+    "downloads",
+    "unlimitedStorage",
+    "scripting",
+    "tabs",
+    "alarms",
+    "power",
+    "identity",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/sorry/*",
+        "*://boltscraper.com/api/v2/oauth/callback*"
+      ],
+      "js": [
+        "core.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Open Google Maps Scraper"
+    },
+    "open-bolts-scraper": {
+      "suggested_key": {
+        "default": "Ctrl+B",
+        "mac": "Command+B"
+      },
+      "description": "Open Google Maps Scraper (toggleable)"
+    }
+  },
+  "browser_specific_settings": {
+    "edge": {
+      "browser_action_next_to_address_bar": true
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "html/newtab.html",
+        "html/analytics.html",
+        "html/auth.html",
+        "html/data.html",
+        "html/export.html",
+        "html/sync.html",
+        "html/worker.html",
+        "html/view.js",
+        "service.js",
+        "license.js",
+        "core.js",
+        "js/offscreen.js",
+        "js/vendor/csv.min.js",
+        "js/vendor/xlsx.min.js",
+        "js/vendor/dodo.js",
+        "css/look.js",
+        "assets/logo.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
